@@ -1,0 +1,135 @@
+# Linux kimlik doğrulama logları (sshd, sudo, useradd/usermod/gpasswd)
+
+id: ssh-brute-force
+title: SSH parola tahmini (kaba kuvvet)
+description: >
+  Aynı kaynak IP'den kısa sürede çok sayıda başarısız SSH girişi. İnternete açık
+  sunucularda otomatik parola denemesinin tipik izi.
+severity: high
+logsource: auth
+mitre: [T1110.001]
+detection:
+  failed:
+    action: [failed_login, max_auth_exceeded]
+  condition: failed
+aggregation:
+  group_by: [src_ip]
+  window: 5m
+  threshold: 10
+falsepositives:
+  - Parolasını unutan kullanıcı (genelde 10 denemenin altında kalır)
+  - Yanlış yapılandırılmış otomasyon/yedekleme betiği
+---
+id: ssh-password-spraying
+title: SSH parola püskürtme (çok kullanıcı adı)
+description: >
+  Tek bir IP'nin kısa sürede çok sayıda farklı kullanıcı adıyla giriş denemesi.
+  Kaba kuvvetten farkı, hesap kilitlenmesinden kaçmak için kullanıcı başına az deneme yapılmasıdır.
+severity: high
+logsource: auth
+mitre: [T1110.003]
+falsepositives:
+  - Aynı NAT arkasındaki çok sayıda kullanıcının yanlış parola girmesi
+detection:
+  attempt:
+    action: [failed_login, invalid_user]
+  condition: attempt
+aggregation:
+  group_by: [src_ip]
+  window: 10m
+  threshold: 5
+  distinct: user
+---
+id: ssh-root-login
+title: SSH ile doğrudan root girişi
+description: >
+  root hesabına SSH üzerinden başarılı giriş. Sertleştirilmiş sistemlerde
+  PermitRootLogin kapalı olmalı; başarılı root girişi ele geçirilmiş kimlik bilgisine işaret edebilir.
+severity: high
+logsource: auth
+mitre: [T1078]
+falsepositives:
+  - Acil durum bakımı için bilinçli root girişi
+detection:
+  root:
+    action: accepted_login
+    user: root
+  condition: root
+---
+id: ssh-login-from-public-ip-with-password
+title: Dış IP'den parola ile başarılı SSH girişi
+description: >
+  Özel ağ aralıkları dışındaki bir adresten parola (anahtar değil) ile başarılı giriş.
+  Kaba kuvvet bulgusuyla aynı IP'den geliyorsa hesap ele geçirilmiş olabilir.
+severity: medium
+logsource: auth
+mitre: [T1078]
+falsepositives:
+  - Parola ile giriş yapan meşru uzak çalışanlar (anahtar tabanlı girişe geçilmesi önerilir)
+detection:
+  accepted:
+    action: accepted_login
+    method: password
+  private:
+    src_ip|cidr: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, "::1/128"]
+  condition: accepted and not private
+---
+id: sudo-interactive-shell
+title: sudo ile root kabuğu açıldı
+description: sudo üzerinden etkileşimli kabuk (bash/sh/zsh) ya da "su" ile root oturumu açıldı.
+severity: medium
+logsource: auth
+mitre: [T1548.003, T1059.004]
+detection:
+  sudo:
+    action: sudo_command
+  shell:
+    command|re: '^(/usr)?/bin/(ba|z|da)?sh(\s|$)|^(/usr)?/bin/su(\s|$)'
+  condition: sudo and shell
+falsepositives:
+  - Yöneticilerin bakım için bilinçli root kabuğu açması
+---
+id: sudo-auth-failure
+title: Tekrarlanan sudo parola hatası
+description: Aynı kullanıcının sudo parolasını defalarca yanlış girmesi; yetki yükseltme denemesi olabilir.
+severity: medium
+logsource: auth
+mitre: [T1548.003]
+falsepositives:
+  - Parolasını unutan ya da yanlış yazan yönetici
+detection:
+  failure:
+    action: sudo_auth_failure
+  condition: failure
+aggregation:
+  group_by: [user]
+  window: 15m
+  threshold: 2
+---
+id: linux-user-created
+title: Yeni yerel kullanıcı oluşturuldu
+description: useradd ile yeni hesap açıldı. Saldırganlar kalıcılık için arka kapı hesabı oluşturur.
+severity: medium
+logsource: auth
+mitre: [T1136.001]
+detection:
+  created:
+    action: user_created
+  condition: created
+falsepositives:
+  - Planlı kullanıcı açılışları (değişiklik kaydıyla karşılaştırın)
+---
+id: linux-user-added-to-admin-group
+title: Kullanıcı yönetici grubuna eklendi
+description: Bir hesap sudo/wheel/admin/root grubuna eklendi; yetki yükseltme ve kalıcılık göstergesi.
+severity: high
+logsource: auth
+mitre: [T1098]
+falsepositives:
+  - Yeni yöneticinin planlı olarak yetkilendirilmesi
+  - Yapılandırma yönetimi araçlarının (Ansible, Puppet) çalışması
+detection:
+  added:
+    action: group_member_added
+    group: [sudo, wheel, admin, root, adm]
+  condition: added

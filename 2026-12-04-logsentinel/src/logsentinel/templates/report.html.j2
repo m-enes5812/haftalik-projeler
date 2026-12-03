@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogSentinel raporu - {{ report.generated_at[:19] }}</title>
+<style>
+  :root { --bg:#0f1419; --panel:#182028; --text:#e6e6e6; --muted:#8a96a3; --line:#2a3540;
+          --critical:#ff4d6d; --high:#ff7b39; --medium:#f5c542; --low:#4fc3f7; --info:#9aa5b1; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  header, main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  header h1 { margin: 0 0 4px; font-size: 24px; }
+  .muted { color: var(--muted); }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin:16px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  .card b { display:block; font-size:24px; }
+  section { margin-top: 28px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color: var(--muted); font-weight:600; }
+  .sev { display:inline-block; padding:2px 8px; border-radius:999px; font-weight:700; font-size:12px; color:#111; text-transform:uppercase; }
+  .sev-critical { background:var(--critical); } .sev-high { background:var(--high); }
+  .sev-medium { background:var(--medium); } .sev-low { background:var(--low); } .sev-info { background:var(--info); }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:8px; margin:10px 0; padding:10px 14px; }
+  summary { cursor:pointer; }
+  pre { white-space:pre-wrap; word-break:break-all; background:#0b0f13; padding:10px; border-radius:6px; font-size:12px; }
+  a { color: var(--low); }
+  .tactics span { display:inline-block; margin:2px 6px 2px 0; padding:2px 8px; border:1px solid var(--line); border-radius:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LogSentinel güvenlik log raporu</h1>
+  <div class="muted">Oluşturulma: {{ report.generated_at }} · sürüm {{ report.tool.version }}</div>
+  <div class="cards">
+    <div class="card"><span class="muted">Dosya</span><b>{{ report.summary.files }}</b></div>
+    <div class="card"><span class="muted">Olay</span><b>{{ report.summary.events }}</b></div>
+    <div class="card"><span class="muted">Kural</span><b>{{ report.summary.rules }}</b></div>
+    <div class="card"><span class="muted">Bulgu</span><b>{{ report.summary.findings }}</b></div>
+    {% for sev, count in report.summary.by_severity.items() if count %}
+    <div class="card"><span class="sev sev-{{ sev }}" lang="en">{{ sev }}</span><b>{{ count }}</b></div>
+    {% endfor %}
+  </div>
+  {% if report.summary.by_tactic %}
+  <div class="tactics"><span class="muted">ATT&amp;CK taktikleri:</span>
+    {% for tactic, count in report.summary.by_tactic.items() %}<span>{{ tactic }} · {{ count }}</span>{% endfor %}
+  </div>
+  {% endif %}
+</header>
+<main>
+  <section>
+    <h2>Bulgular</h2>
+    {% if not report.findings %}
+    <p>Bulgu yok.</p>
+    {% endif %}
+    {% for f in report.findings %}
+    <details{% if loop.index <= 3 %} open{% endif %}>
+      <summary>
+        <span class="sev sev-{{ f.severity }}" lang="en">{{ f.severity }}</span>
+        <strong>{{ f.title }}</strong>
+        <span class="muted">· {{ f.rule_id }} · {{ f.event_count }} olay
+        {% for k, v in f.group.items() %} · {{ k }}={{ v }}{% endfor %}</span>
+      </summary>
+      <p>{{ f.description }}</p>
+      <table>
+        <tr><th>İlk görülme</th><td>{{ f.first_seen }}</td><th>Son görülme</th><td>{{ f.last_seen }}</td></tr>
+        <tr><th>Süre</th><td>{{ f.duration_seconds }} sn</td><th>ATT&amp;CK</th>
+          <td>{% for t in f.mitre %}<a href="{{ t.url }}" rel="noopener noreferrer" target="_blank">{{ t.id }}</a> {{ t.name }} <span class="muted">({{ t.tactics | join(", ") }})</span><br>{% endfor %}</td></tr>
+        {% if f.distinct_values %}
+        <tr><th>Farklı değerler</th><td colspan="3">{{ f.distinct_values | join(", ") }}</td></tr>
+        {% endif %}
+      </table>
+      <p class="muted">Örnek satırlar ({{ f.samples | length }}/{{ f.event_count }}):</p>
+      <pre>{% for s in f.samples %}{{ s.file }}:{{ s.line }}  {{ s.raw }}
+{% endfor %}</pre>
+    </details>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Ayrıştırılan dosyalar</h2>
+    <table>
+      <tr><th>Dosya</th><th>Biçim</th><th>Satır</th><th>Olay</th><th>Atlanan</th></tr>
+      {% for file in report.files %}
+      <tr><td>{{ file.path }}</td><td>{{ file.parser }}</td><td>{{ file.lines }}</td><td>{{ file.events }}</td><td>{{ file.skipped }}</td></tr>
+      {% endfor %}
+    </table>
+    {% for w in report.warnings %}<p class="muted">uyarı: {{ w }}</p>{% endfor %}
+  </section>
+</main>
+</body>
+</html>

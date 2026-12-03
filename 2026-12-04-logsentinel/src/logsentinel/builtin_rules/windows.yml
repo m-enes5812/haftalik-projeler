@@ -1,0 +1,103 @@
+# Windows Security / System olay logları
+
+id: win-logon-brute-force
+title: Windows oturum açma kaba kuvveti (4625)
+description: >
+  Aynı kaynak adresten kısa sürede çok sayıda başarısız oturum açma (Event ID 4625).
+  Ağ (3) veya RDP (10) oturum türlerinde dış saldırı, yerelde parola tahmini göstergesi.
+severity: high
+logsource: windows
+mitre: [T1110]
+falsepositives:
+  - Süresi dolmuş parolayla tekrar deneyen eşlenmiş sürücü veya servis
+detection:
+  failed:
+    event_id: 4625
+  condition: failed
+aggregation:
+  group_by: [src_ip]
+  window: 5m
+  threshold: 10
+---
+id: win-security-log-cleared
+title: Güvenlik olay günlüğü temizlendi (1102)
+description: Denetim günlüğünün silinmesi; saldırganlar izlerini örtmek için sıkça yapar.
+severity: critical
+logsource: windows
+mitre: [T1070.001]
+falsepositives:
+  - Bakım sırasında yöneticinin bilinçli olarak günlüğü temizlemesi
+detection:
+  cleared:
+    - event_id: 1102
+    - event_id: 104
+      provider|contains: Eventlog
+  condition: cleared
+---
+id: win-user-created
+title: Yeni yerel/etki alanı hesabı oluşturuldu (4720)
+description: Kalıcılık amaçlı arka kapı hesabı açılmış olabilir.
+severity: medium
+logsource: windows
+mitre: [T1136.001]
+falsepositives:
+  - Kullanıcı yönetimi süreçleriyle açılan hesaplar
+detection:
+  created:
+    event_id: 4720
+  condition: created
+---
+id: win-added-to-privileged-group
+title: Ayrıcalıklı gruba üye eklendi (4728/4732/4756)
+description: Administrators, Domain Admins gibi yüksek yetkili gruplara yeni üye eklendi.
+severity: high
+logsource: windows
+mitre: [T1098]
+falsepositives:
+  - Planlı yetki değişiklikleri (değişiklik kaydıyla karşılaştırın)
+detection:
+  member_added:
+    event_id: [4728, 4732, 4756]
+  privileged:
+    TargetUserName:
+      - Administrators
+      - Domain Admins
+      - Enterprise Admins
+      - Schema Admins
+      - Remote Desktop Users
+      - Backup Operators
+  condition: member_added and privileged
+---
+id: win-service-installed
+title: Yeni Windows servisi kuruldu (7045)
+description: >
+  Yeni servis kurulumu. PsExec ve benzeri araçlar ile kötü amaçlı yazılımlar kalıcılık ve
+  yanal hareket için servis kurar; geçici dizinlerdeki ikili dosyalar özellikle şüphelidir.
+severity: medium
+logsource: windows
+mitre: [T1543.003]
+falsepositives:
+  - Yazılım kurulumları ve güncellemeleri
+detection:
+  installed:
+    event_id: 7045
+  condition: installed
+---
+id: win-encoded-powershell
+title: Kodlanmış (Base64) PowerShell komutu
+description: >
+  Süreç oluşturma (4688) olayında -EncodedCommand kullanımı. Kötü amaçlı betikler
+  komut satırını gizlemek için sık kullanır.
+severity: high
+logsource: windows
+mitre: [T1059.001]
+falsepositives:
+  - Kodlanmış komut kullanan bazı yönetim/dağıtım araçları (SCCM, Intune betikleri)
+detection:
+  process:
+    event_id: 4688
+  powershell:
+    NewProcessName|endswith: [\powershell.exe, \pwsh.exe]
+  encoded:
+    CommandLine|re: '(?i)\s-(e|ec|enc\w*)\s+[A-Za-z0-9+/=]{16,}'
+  condition: process and powershell and encoded

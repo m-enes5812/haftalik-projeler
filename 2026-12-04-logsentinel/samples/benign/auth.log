@@ -1,0 +1,29 @@
+Dec  3 08:22:00 web01 sshd[2678]: Accepted publickey for enes from 10.0.0.42 port 46688 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 08:22:00 web01 sshd[2678]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 08:34:00 web01 sshd[8831]: Accepted publickey for enes from 10.0.0.53 port 58358 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 08:34:00 web01 sshd[8831]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 08:47:00 web01 sshd[6517]: Accepted publickey for deploy from 10.0.0.31 port 50990 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 08:47:00 web01 sshd[6517]: pam_unix(sshd:session): session opened for user deploy(uid=1000) by (uid=0)
+Dec  3 08:54:00 web01 sshd[2622]: Accepted publickey for deploy from 10.0.0.60 port 59431 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 08:54:00 web01 sshd[2622]: pam_unix(sshd:session): session opened for user deploy(uid=1000) by (uid=0)
+Dec  3 09:12:00 web01 sshd[6830]: Accepted publickey for enes from 10.0.0.44 port 40269 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 09:12:00 web01 sshd[6830]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 09:33:00 web01 sshd[5268]: Accepted publickey for ayse from 10.0.0.55 port 46429 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 09:33:00 web01 sshd[5268]: pam_unix(sshd:session): session opened for user ayse(uid=1000) by (uid=0)
+Dec  3 09:40:00 web01 sshd[4195]: Accepted publickey for ayse from 10.0.0.38 port 45333 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 09:40:00 web01 sshd[4195]: pam_unix(sshd:session): session opened for user ayse(uid=1000) by (uid=0)
+Dec  3 10:02:00 web01 sshd[7806]: Accepted publickey for enes from 10.0.0.56 port 46549 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 10:02:00 web01 sshd[7806]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 10:11:00 web01 sshd[6715]: Accepted publickey for enes from 10.0.0.36 port 59321 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 10:11:00 web01 sshd[6715]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 10:24:00 web01 sshd[6973]: Accepted publickey for deploy from 10.0.0.32 port 57763 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 10:24:00 web01 sshd[6973]: pam_unix(sshd:session): session opened for user deploy(uid=1000) by (uid=0)
+Dec  3 10:38:00 web01 sshd[7633]: Accepted publickey for enes from 10.0.0.20 port 42237 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 10:38:00 web01 sshd[7633]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 10:46:00 web01 sshd[3884]: Accepted publickey for deploy from 10.0.0.35 port 55778 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 10:46:00 web01 sshd[3884]: pam_unix(sshd:session): session opened for user deploy(uid=1000) by (uid=0)
+Dec  3 10:49:00 web01 sshd[4100]: Failed password for ayse from 10.0.0.31 port 51000 ssh2
+Dec  3 10:49:06 web01 sshd[4100]: Accepted password for ayse from 10.0.0.31 port 51000 ssh2
+Dec  3 10:51:00 web01 sudo[4200]:     enes : TTY=pts/0 ; PWD=/home/enes ; USER=root ; COMMAND=/usr/bin/apt update
+Dec  3 10:51:01 web01 sudo[4200]: pam_unix(sudo:session): session opened for user root(uid=0) by enes(uid=1000)
+Dec  3 10:54:00 web01 CRON[4300]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
