@@ -1,0 +1,77 @@
+name: logsentinel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "2026-12-04-logsentinel/**"
+      - ".github/workflows/logsentinel.yml"
+  pull_request:
+    paths:
+      - "2026-12-04-logsentinel/**"
+      - ".github/workflows/logsentinel.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: 2026-12-04-logsentinel
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: 2026-12-04-logsentinel/uv.lock
+      - name: Bağımlılıklar
+        run: uv sync --frozen
+      - name: Lint (ruff)
+        run: uv run ruff check --output-format=github .
+      - name: Biçim kontrolü (ruff format)
+        run: uv run ruff format --check .
+      - name: Tip kontrolü (mypy --strict)
+        run: uv run mypy
+      - name: Testler + kapsam
+        run: uv run pytest --cov=logsentinel --cov-report=term-missing --cov-report=xml
+      - name: Örnek loglar üreticiyle tutarlı mı
+        run: uv run python scripts/generate_samples.py --check
+      - name: Yerleşik kurallar geçerli mi
+        run: uv run logsentinel rules validate src/logsentinel/builtin_rules
+      - name: Örnek saldırı taraması (high ve üstünde 1 ile çıkmalı)
+        run: |
+          set +e
+          uv run logsentinel scan samples/attack --year 2026 --json reports/rapor.json --html reports/rapor.html --fail-on high
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: Temiz loglarda bulgu olmamalı
+        run: uv run logsentinel scan samples/benign --year 2026 --fail-on info
+      - name: Raporlar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logsentinel-raporlari
+          path: |
+            2026-12-04-logsentinel/reports/
+            2026-12-04-logsentinel/coverage.xml
+          if-no-files-found: ignore
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: İmajı derle
+        run: docker build -t logsentinel:ci .
+      - name: Konteyner içinde tarama
+        run: |
+          mkdir -p reports
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD/samples/attack:/logs:ro" -v "$PWD/reports:/reports" \
+            logsentinel:ci scan /logs --year 2026 --json /reports/rapor.json -q
+          test -s reports/rapor.json

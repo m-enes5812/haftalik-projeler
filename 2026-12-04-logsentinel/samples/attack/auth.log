@@ -1,0 +1,92 @@
+Dec  3 08:20:00 web01 sshd[7051]: Accepted publickey for enes from 10.0.0.21 port 52788 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 08:20:00 web01 sshd[7051]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 08:39:00 web01 sshd[3514]: Accepted publickey for deploy from 10.0.0.37 port 56893 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 08:39:00 web01 sshd[3514]: pam_unix(sshd:session): session opened for user deploy(uid=1000) by (uid=0)
+Dec  3 09:00:00 web01 sshd[7000]: Failed password for invalid user admin from 203.0.113.45 port 50000 ssh2
+Dec  3 09:00:03 web01 sshd[7001]: Failed password for root from 203.0.113.45 port 50001 ssh2
+Dec  3 09:00:06 web01 sshd[7002]: Failed password for root from 203.0.113.45 port 50002 ssh2
+Dec  3 09:00:09 web01 sshd[7003]: Failed password for root from 203.0.113.45 port 50003 ssh2
+Dec  3 09:00:12 web01 sshd[7004]: Failed password for invalid user admin from 203.0.113.45 port 50004 ssh2
+Dec  3 09:00:15 web01 sshd[7005]: Failed password for root from 203.0.113.45 port 50005 ssh2
+Dec  3 09:00:18 web01 sshd[7006]: Failed password for root from 203.0.113.45 port 50006 ssh2
+Dec  3 09:00:21 web01 sshd[7007]: Failed password for root from 203.0.113.45 port 50007 ssh2
+Dec  3 09:00:24 web01 sshd[7008]: Failed password for invalid user admin from 203.0.113.45 port 50008 ssh2
+Dec  3 09:00:27 web01 sshd[7009]: Failed password for root from 203.0.113.45 port 50009 ssh2
+Dec  3 09:00:30 web01 sshd[7010]: Failed password for root from 203.0.113.45 port 50010 ssh2
+Dec  3 09:00:33 web01 sshd[7011]: Failed password for root from 203.0.113.45 port 50011 ssh2
+Dec  3 09:00:36 web01 sshd[7012]: Failed password for invalid user admin from 203.0.113.45 port 50012 ssh2
+Dec  3 09:00:39 web01 sshd[7013]: Failed password for root from 203.0.113.45 port 50013 ssh2
+Dec  3 09:00:42 web01 sshd[7014]: Failed password for root from 203.0.113.45 port 50014 ssh2
+Dec  3 09:00:45 web01 sshd[7015]: Failed password for root from 203.0.113.45 port 50015 ssh2
+Dec  3 09:00:48 web01 sshd[7016]: Failed password for invalid user admin from 203.0.113.45 port 50016 ssh2
+Dec  3 09:00:51 web01 sshd[7017]: Failed password for root from 203.0.113.45 port 50017 ssh2
+Dec  3 09:00:54 web01 sshd[7018]: Failed password for root from 203.0.113.45 port 50018 ssh2
+Dec  3 09:00:57 web01 sshd[7019]: Failed password for root from 203.0.113.45 port 50019 ssh2
+Dec  3 09:01:00 web01 sshd[3289]: Accepted publickey for enes from 10.0.0.50 port 45106 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 09:01:00 web01 sshd[3289]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 09:01:00 web01 sshd[7020]: Failed password for invalid user admin from 203.0.113.45 port 50020 ssh2
+Dec  3 09:01:03 web01 sshd[7021]: Failed password for root from 203.0.113.45 port 50021 ssh2
+Dec  3 09:01:06 web01 sshd[7022]: Failed password for root from 203.0.113.45 port 50022 ssh2
+Dec  3 09:01:09 web01 sshd[7023]: Failed password for root from 203.0.113.45 port 50023 ssh2
+Dec  3 09:01:12 web01 sshd[7024]: Failed password for invalid user admin from 203.0.113.45 port 50024 ssh2
+Dec  3 09:01:15 web01 sshd[7025]: Failed password for root from 203.0.113.45 port 50025 ssh2
+Dec  3 09:01:18 web01 sshd[7026]: Failed password for root from 203.0.113.45 port 50026 ssh2
+Dec  3 09:01:21 web01 sshd[7027]: Failed password for root from 203.0.113.45 port 50027 ssh2
+Dec  3 09:01:24 web01 sshd[7028]: Failed password for invalid user admin from 203.0.113.45 port 50028 ssh2
+Dec  3 09:01:27 web01 sshd[7029]: Failed password for root from 203.0.113.45 port 50029 ssh2
+Dec  3 09:01:30 web01 sshd[7030]: Failed password for root from 203.0.113.45 port 50030 ssh2
+Dec  3 09:01:33 web01 sshd[7031]: Failed password for root from 203.0.113.45 port 50031 ssh2
+Dec  3 09:01:36 web01 sshd[7032]: Failed password for invalid user admin from 203.0.113.45 port 50032 ssh2
+Dec  3 09:01:39 web01 sshd[7033]: Failed password for root from 203.0.113.45 port 50033 ssh2
+Dec  3 09:01:42 web01 sshd[7034]: Failed password for root from 203.0.113.45 port 50034 ssh2
+Dec  3 09:01:45 web01 sshd[7035]: Failed password for root from 203.0.113.45 port 50035 ssh2
+Dec  3 09:01:48 web01 sshd[7036]: Failed password for invalid user admin from 203.0.113.45 port 50036 ssh2
+Dec  3 09:01:51 web01 sshd[7037]: Failed password for root from 203.0.113.45 port 50037 ssh2
+Dec  3 09:01:54 web01 sshd[7038]: Failed password for root from 203.0.113.45 port 50038 ssh2
+Dec  3 09:01:57 web01 sshd[7039]: Failed password for root from 203.0.113.45 port 50039 ssh2
+Dec  3 09:02:05 web01 sshd[7100]: Accepted password for root from 203.0.113.45 port 50999 ssh2
+Dec  3 09:04:05 web01 useradd[7200]: new user: name=sysupdate, UID=1002, GID=1002, home=/home/sysupdate, shell=/bin/bash, from=/dev/pts/1
+Dec  3 09:04:10 web01 usermod[7201]: add 'sysupdate' to group 'sudo'
+Dec  3 09:04:10 web01 usermod[7201]: add 'sysupdate' to shadow group 'sudo'
+Dec  3 09:26:00 web01 sshd[2982]: Accepted publickey for ayse from 10.0.0.50 port 40883 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 09:26:00 web01 sshd[2982]: pam_unix(sshd:session): session opened for user ayse(uid=1000) by (uid=0)
+Dec  3 09:37:00 web01 sshd[3473]: Accepted publickey for ayse from 10.0.0.29 port 51039 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 09:37:00 web01 sshd[3473]: pam_unix(sshd:session): session opened for user ayse(uid=1000) by (uid=0)
+Dec  3 09:47:00 web01 sshd[7640]: Accepted publickey for enes from 10.0.0.35 port 58666 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 09:47:00 web01 sshd[7640]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 10:01:00 web01 sshd[4246]: Accepted publickey for deploy from 10.0.0.23 port 51025 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 10:01:00 web01 sshd[4246]: pam_unix(sshd:session): session opened for user deploy(uid=1000) by (uid=0)
+Dec  3 10:08:00 web01 sshd[6233]: Accepted publickey for deploy from 10.0.0.30 port 51017 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 10:08:00 web01 sshd[6233]: pam_unix(sshd:session): session opened for user deploy(uid=1000) by (uid=0)
+Dec  3 10:10:00 web01 sshd[7300]: Invalid user oracle from 198.51.100.23 port 41000
+Dec  3 10:10:02 web01 sshd[7300]: Failed password for invalid user oracle from 198.51.100.23 port 41000 ssh2
+Dec  3 10:10:40 web01 sshd[7301]: Invalid user postgres from 198.51.100.23 port 41001
+Dec  3 10:10:42 web01 sshd[7301]: Failed password for invalid user postgres from 198.51.100.23 port 41001 ssh2
+Dec  3 10:11:20 web01 sshd[7302]: Invalid user test from 198.51.100.23 port 41002
+Dec  3 10:11:22 web01 sshd[7302]: Failed password for invalid user test from 198.51.100.23 port 41002 ssh2
+Dec  3 10:12:00 web01 sshd[7303]: Invalid user ubuntu from 198.51.100.23 port 41003
+Dec  3 10:12:02 web01 sshd[7303]: Failed password for invalid user ubuntu from 198.51.100.23 port 41003 ssh2
+Dec  3 10:12:40 web01 sshd[7304]: Invalid user git from 198.51.100.23 port 41004
+Dec  3 10:12:42 web01 sshd[7304]: Failed password for invalid user git from 198.51.100.23 port 41004 ssh2
+Dec  3 10:13:20 web01 sshd[7305]: Invalid user jenkins from 198.51.100.23 port 41005
+Dec  3 10:13:22 web01 sshd[7305]: Failed password for invalid user jenkins from 198.51.100.23 port 41005 ssh2
+Dec  3 10:14:00 web01 sshd[7306]: Invalid user ftpuser from 198.51.100.23 port 41006
+Dec  3 10:14:02 web01 sshd[7306]: Failed password for invalid user ftpuser from 198.51.100.23 port 41006 ssh2
+Dec  3 10:26:00 web01 sshd[5306]: Accepted publickey for ayse from 10.0.0.45 port 50512 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 10:26:00 web01 sshd[5306]: pam_unix(sshd:session): session opened for user ayse(uid=1000) by (uid=0)
+Dec  3 10:42:00 web01 sshd[6926]: Accepted publickey for enes from 10.0.0.42 port 58342 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 10:42:00 web01 sshd[6926]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 11:00:00 web01 sudo[7400]:     deploy : 3 incorrect password attempts ; TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/su
+Dec  3 11:00:20 web01 sudo[7400]:     deploy : 3 incorrect password attempts ; TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/su
+Dec  3 11:00:40 web01 sudo[7400]:     deploy : 3 incorrect password attempts ; TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/su
+Dec  3 11:04:00 web01 sshd[2645]: Accepted publickey for deploy from 10.0.0.48 port 55670 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 11:04:00 web01 sshd[2645]: pam_unix(sshd:session): session opened for user deploy(uid=1000) by (uid=0)
+Dec  3 11:05:00 web01 sudo[7401]:     enes : TTY=pts/0 ; PWD=/home/enes ; USER=root ; COMMAND=/bin/bash
+Dec  3 11:06:00 web01 sshd[7402]: error: maximum authentication attempts exceeded for root from 203.0.113.45 port 52000 ssh2 [preauth]
+Dec  3 11:19:00 web01 sshd[3360]: Accepted publickey for enes from 10.0.0.59 port 49228 ssh2: ED25519 SHA256:q9X2m3bJk1
+Dec  3 11:19:00 web01 sshd[3360]: pam_unix(sshd:session): session opened for user enes(uid=1000) by (uid=0)
+Dec  3 11:22:00 web01 sshd[4100]: Failed password for ayse from 10.0.0.31 port 51000 ssh2
+Dec  3 11:22:06 web01 sshd[4100]: Accepted password for ayse from 10.0.0.31 port 51000 ssh2
+Dec  3 11:24:00 web01 sudo[4200]:     enes : TTY=pts/0 ; PWD=/home/enes ; USER=root ; COMMAND=/usr/bin/apt update
+Dec  3 11:24:01 web01 sudo[4200]: pam_unix(sudo:session): session opened for user root(uid=0) by enes(uid=1000)
+Dec  3 11:27:00 web01 CRON[4300]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)

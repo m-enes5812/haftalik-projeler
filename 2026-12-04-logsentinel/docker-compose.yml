@@ -1,0 +1,23 @@
+# Örnek saldırı loglarını tarar, raporları ./reports altına yazar:
+#   docker compose run --rm logsentinel
+# Kendi loglarınız için LOG_DIR'i değiştirin (bkz. .env.example).
+services:
+  logsentinel:
+    build: .
+    image: logsentinel:latest
+    volumes:
+      - ${LOG_DIR:-./samples/attack}:/logs:ro
+      - ./reports:/reports
+    command:
+      - scan
+      - /logs
+      - --year
+      - "${LOG_YEAR:-2026}"
+      - --tz
+      - "${LOG_TZ:-UTC}"
+      - --min-severity
+      - "${MIN_SEVERITY:-info}"
+      - --json
+      - /reports/rapor.json
+      - --html
+      - /reports/rapor.html

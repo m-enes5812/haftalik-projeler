@@ -1,0 +1,43 @@
+# Güvenlik duvarı logları (UFW / iptables LOG hedefi)
+
+id: port-scan
+title: Port taraması
+description: >
+  Tek bir kaynağın kısa sürede çok sayıda farklı hedef porta bağlantı denemesi
+  (ör. nmap -sS). Güvenlik duvarının engellediği paketler üzerinden tespit edilir.
+severity: medium
+logsource: firewall
+mitre: [T1046]
+falsepositives:
+  - Yetkili zafiyet taraması
+  - Yanlış yapılandırılmış izleme ajanları
+detection:
+  blocked:
+    fw_action: [block, log]
+    proto: [tcp, udp]
+  condition: blocked
+aggregation:
+  group_by: [src_ip]
+  window: 1m
+  threshold: 15
+  distinct: dst_port
+---
+id: blocked-admin-service-access
+title: Yönetim servislerine engellenen erişim
+description: >
+  RDP, SMB, Telnet, VNC ve veritabanı portlarına tekrarlanan engellenmiş erişim.
+  İnternete açık yönetim servislerini arayan otomatik taramaların izi.
+severity: low
+logsource: firewall
+mitre: [T1046]
+falsepositives:
+  - İç ağdaki envanter/izleme araçları (ör. Nessus, Zabbix) taraması
+detection:
+  blocked:
+    fw_action: block
+    dst_port: [23, 445, 1433, 3306, 3389, 5432, 5900, 6379, 27017]
+  condition: blocked
+aggregation:
+  group_by: [src_ip]
+  window: 10m
+  threshold: 5

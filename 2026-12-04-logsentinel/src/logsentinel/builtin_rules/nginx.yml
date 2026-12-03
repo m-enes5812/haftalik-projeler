@@ -1,0 +1,145 @@
+# Web sunucusu erişim logları (Nginx/Apache combined)
+
+id: web-scanner-user-agent
+title: Bilinen tarayıcı/saldırı aracı User-Agent'ı
+description: >
+  İstek, bilinen bir zafiyet tarayıcısı veya saldırı aracının User-Agent'ını taşıyor.
+  Aynı IP'den gelen istekler tek bulguda toplanır.
+severity: medium
+logsource: nginx
+mitre: [T1595.002]
+detection:
+  tool:
+    user_agent|contains:
+      - sqlmap
+      - nikto
+      - nmap
+      - masscan
+      - zgrab
+      - nuclei
+      - wpscan
+      - dirbuster
+      - gobuster
+      - ffuf
+      - feroxbuster
+      - hydra
+      - acunetix
+      - netsparker
+  condition: tool
+aggregation:
+  group_by: [src_ip]
+  window: 10m
+  threshold: 1
+falsepositives:
+  - Kurumun kendi yetkili zafiyet taramaları (tarama IP'lerini filtreyle hariç tutun)
+---
+id: web-directory-bruteforce
+title: Dizin/dosya kaba kuvvet taraması
+description: Tek IP'den kısa sürede çok sayıda farklı yola 404 yanıtı; sözlük tabanlı içerik keşfi.
+severity: medium
+logsource: nginx
+mitre: [T1595.003]
+falsepositives:
+  - Kırık linkleri takip eden arama motoru botları
+  - Yetkili sızma testi
+detection:
+  not_found:
+    status: 404
+  condition: not_found
+aggregation:
+  group_by: [src_ip]
+  window: 1m
+  threshold: 20
+  distinct: path
+---
+id: web-sql-injection
+title: SQL enjeksiyonu denemesi
+description: URL'de SQL enjeksiyonu yükleri (UNION SELECT, boolean tabanlı, zaman tabanlı).
+severity: high
+logsource: nginx
+mitre: [T1190]
+falsepositives:
+  - Arama kutusuna SQL içeren metin yazan meşru kullanıcılar
+  - Yetkili zafiyet taraması
+detection:
+  sqli:
+    path_decoded|re:
+      - '(?i)union(\s|/\*.*?\*/)+(all\s+)?select'
+      - "(?i)'\\s*(or|and)\\s*'?\\d+'?\\s*=\\s*'?\\d+"
+      - '(?i)\b(sleep|benchmark|pg_sleep)\s*\('
+      - '(?i)information_schema'
+      - '(?i);\s*(drop|insert|update|delete)\s'
+  condition: sqli
+aggregation:
+  group_by: [src_ip]
+  window: 10m
+  threshold: 1
+---
+id: web-path-traversal
+title: Dizin geçişi (path traversal) / yerel dosya okuma denemesi
+description: URL'de ../ dizileri veya /etc/passwd, win.ini gibi hassas sistem dosyaları.
+severity: high
+logsource: nginx
+mitre: [T1190, T1083]
+falsepositives:
+  - Yetkili zafiyet taraması
+detection:
+  traversal:
+    path_decoded|contains:
+      - "../"
+      - "..\\"
+      - /etc/passwd
+      - /etc/shadow
+      - /proc/self/environ
+      - win.ini
+  condition: traversal
+aggregation:
+  group_by: [src_ip]
+  window: 10m
+  threshold: 1
+---
+id: web-sensitive-file-probe
+title: Hassas dosya/yapılandırma arama
+description: .env, .git, yedek arşivleri ve yapılandırma dosyaları gibi sızıntıya açık yolların yoklanması.
+severity: medium
+logsource: nginx
+mitre: [T1595.003]
+falsepositives:
+  - Yetkili zafiyet taraması
+  - Yanlış yapılandırılmış IDE/eklenti istekleri
+detection:
+  probe:
+    path|contains:
+      - /.env
+      - /.git/
+      - /.aws/credentials
+      - /wp-config.php.bak
+      - /config.php.bak
+      - /backup.zip
+      - /backup.sql
+      - /.DS_Store
+      - /server-status
+      - /phpinfo.php
+  condition: probe
+aggregation:
+  group_by: [src_ip]
+  window: 10m
+  threshold: 2
+---
+id: web-login-bruteforce
+title: Web giriş formuna kaba kuvvet
+description: Aynı IP'den giriş uç noktasına kısa sürede çok sayıda POST isteği.
+severity: high
+logsource: nginx
+mitre: [T1110.001]
+falsepositives:
+  - Oturum açma formunu test eden otomasyon/QA betikleri
+detection:
+  login:
+    method: POST
+    path|re: '(?i)/(wp-login\.php|login|signin|auth|admin)(\b|/|\?|$)'
+  condition: login
+aggregation:
+  group_by: [src_ip]
+  window: 2m
+  threshold: 15
