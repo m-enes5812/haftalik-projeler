@@ -1,0 +1,35 @@
+{
+  "name": "@kanban/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "dev": "tsx watch --env-file-if-exists=../.env src/index.ts",
+    "build": "tsup",
+    "start": "node --env-file-if-exists=../.env dist/index.cjs",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.8",
+    "@kanban/shared": "*",
+    "@prisma/client": "~6.19.3",
+    "fastify": "^5.12.9",
+    "prisma": "~6.19.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "pino-pretty": "^13.2.0",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.2"
+  }
+}

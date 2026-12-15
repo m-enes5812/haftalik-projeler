@@ -1,0 +1,14 @@
+services:
+  kanban:
+    build: .
+    image: canli-kanban:latest
+    ports:
+      - '${PORT:-3000}:3000'
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - kanban-data:/data
+    restart: unless-stopped
+
+volumes:
+  kanban-data:

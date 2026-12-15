@@ -1,0 +1,86 @@
+name: canli-kanban
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "2026-12-15-canli-kanban/**"
+      - ".github/workflows/canli-kanban.yml"
+  pull_request:
+    paths:
+      - "2026-12-15-canli-kanban/**"
+      - ".github/workflows/canli-kanban.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: 2026-12-15-canli-kanban
+
+jobs:
+  check:
+    name: Lint, tipler, testler, derleme, E2E
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 2026-12-15-canli-kanban/package-lock.json
+      - name: Bağımlılıklar
+        run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: Prettier
+        run: npm run format:check
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Birim + entegrasyon testleri (kapsamlı)
+        run: npm run test:coverage
+      - name: Derleme
+        run: npm run build
+      - name: Playwright tarayıcısı
+        run: npx playwright install --with-deps chromium
+      - name: E2E testleri
+        run: npm run test:e2e
+      - name: Kapsam raporları
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kapsam-raporlari
+          path: |
+            2026-12-15-canli-kanban/shared/coverage/
+            2026-12-15-canli-kanban/server/coverage/
+            2026-12-15-canli-kanban/web/coverage/
+          if-no-files-found: ignore
+      - name: Playwright raporu
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-raporu
+          path: |
+            2026-12-15-canli-kanban/playwright-report/
+            2026-12-15-canli-kanban/test-results/
+          if-no-files-found: ignore
+
+  docker:
+    name: Docker imajı ve duman testi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: İmajı derle ve başlat
+        run: docker compose up -d --build --wait
+      - name: Duman testi
+        run: |
+          curl -fsS http://localhost:3000/api/health
+          curl -fsS -X POST -H 'content-type: application/json' \
+            -d '{"name":"CI panosu"}' http://localhost:3000/api/boards
+          curl -fsS http://localhost:3000/ | grep -q 'Canlı Kanban'
+      - name: Loglar
+        if: always()
+        run: docker compose logs
+      - name: Kapat
+        if: always()
+        run: docker compose down -v
