@@ -232,7 +232,7 @@ Olay türleri: `board.renamed`, `column.created/updated/deleted`, `card.created/
 - **WIP sunucuda zorlanıyor.** Arayüz sayacı gösteriyor, ama kuralı sunucu uyguluyor. İki kişi son boş yere aynı anda kart taşırsa da sınır aşılmıyor.
 - **İyimser arayüz, kesin kaynak sunucu.** Taşıma ekranda hemen görünüyor. Sunucu reddederse istemci yerel durumu "bayat" sayıp tam görüntüyü yeniden istiyor; elle geri alma mantığı yazmaya gerek kalmıyor. Kendi olayımız da WS'ten geri geliyor. Revizyonu yalnızca WS olayları ilerletiyor, böylece REST yanıtı ile olay sırası karışmıyor.
 - **Saf çekirdek, ince kabuk.** `boardReducer` ve `resolveDrop` React'ten bağımsız saf fonksiyonlar ve ayrı ayrı birim testleri var. `BoardSocket` soket fabrikası enjekte edilerek test ediliyor.
-- **SQLite + WAL.** Tek dosya, kurulum yok, Docker volume'üne kolayca bağlanıyor. WAL modu okumaların yazmaları beklememesini sağlıyor.
+- **SQLite + WAL.** Tek dosya, kurulum yok, Docker volume'üne kolayca bağlanıyor. WAL modu okumaların yazmaları beklememesini sağlıyor. SQLite aynı anda tek yazıcıya izin verdiği için yazma işlemleri depo katmanında süreç içi bir kuyrukla sıraya diziliyor. İlk CI koşusunda 2 çekirdekli makinede 10 eşzamanlı transaction bağlantı havuzunda kilit için yarışıp `busy_timeout`'a takılmıştı; kuyruk bu beklemeyi ortadan kaldırıyor.
 - **Tek süreç dağıtım.** Üretimde Fastify derlenmiş arayüzü de sunuyor (SPA fallback ile). `/api/*` altındaki bilinmeyen yollar HTML değil JSON 404 dönüyor.
 - **Kimlik yok, ad var.** Kapsamı dar tutmak için oturum açma yok. Ad `localStorage`'da, istemci kimliği sekmeye özel olarak `sessionStorage`'da tutuluyor; aynı kişi iki sekme açarsa iki ayrı katılımcı görünüyor.
 

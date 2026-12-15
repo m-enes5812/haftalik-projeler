@@ -8,10 +8,22 @@ export type Tx = Prisma.TransactionClient;
 
 /** Veri erişim katmanı: yalnızca Prisma sorguları, iş kuralı yok. */
 export class BoardRepository {
+  /** Bir önceki yazma işleminin bitişi; yeni işlem bunun arkasına sıralanır. */
+  private writeQueue: Promise<unknown> = Promise.resolve();
+
   constructor(private readonly db: PrismaClient) {}
 
+  /**
+   * Yazma işlemlerini süreç içinde tek sıraya dizer. SQLite zaten tek yazıcıya izin verir;
+   * işlemleri bağlantı havuzunda kilit için yarıştırmak yerine sıraya koymak, az çekirdekli
+   * makinelerde busy_timeout'a takılan beklemeleri önler ve revizyon sırasını belirgin kılar.
+   */
   transaction<T>(work: (tx: Tx) => Promise<T>): Promise<T> {
-    return this.db.$transaction(work, { maxWait: 10_000, timeout: 10_000 });
+    const run = this.writeQueue.then(() =>
+      this.db.$transaction(work, { maxWait: 10_000, timeout: 10_000 }),
+    );
+    this.writeQueue = run.catch(() => undefined);
+    return run;
   }
 
   async listBoards(): Promise<BoardSummary[]> {
